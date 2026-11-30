@@ -6,8 +6,10 @@
 		$voter = $_POST['voter'];
 		$password = $_POST['password'];
 
-		$sql = "SELECT * FROM voters WHERE voters_id = '$voter'";
-		$query = $conn->query($sql);
+		$stmt = $conn->prepare("SELECT * FROM voters WHERE voters_id = ?");
+		$stmt->bind_param('s', $voter);
+		$stmt->execute();
+		$query = $stmt->get_result();
 
 		if($query->num_rows < 1){
 			$_SESSION['error'] = 'Cannot find user with that ID. Please try again!';
